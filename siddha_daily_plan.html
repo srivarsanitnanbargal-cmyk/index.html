@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Siddha Life Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #FAF6EF;
+      --cream2:     #F2EBD9;
+      --ink:        #1C0E06;
+      --muted:      #6A5040;
+
+      /* Green — healing, morning, herbs */
+      --g:          #165C38;
+      --g-mid:      #2A7D4F;
+      --g-bg:       #E8F5EE;
+      --g-bd:       #9ED0B5;
+
+      /* Amber — appetite, energy, main meal */
+      --a:          #BF5C0A;
+      --a-mid:      #D4720C;
+      --a-bg:       #FFF4EA;
+      --a-bd:       #F0AD6A;
+
+      /* Blue — calm, rest, peace, midday */
+      --b:          #1A5785;
+      --b-bg:       #E8F2FB;
+      --b-bd:       #8EC4E8;
+
+      /* Terracotta — grounding, evening warmth */
+      --t:          #B04020;
+      --t-mid:      #C85030;
+      --t-bg:       #FDF0EA;
+      --t-bd:       #EDAA80;
+
+      /* Indigo — wisdom, sleep, deep night healing */
+      --n:          #3A2278;
+      --n-bg:       #EEEAFB;
+      --n-bd:       #B0A0E0;
+
+      /* Gold — importance, tradition, never-break rules */
+      --r:          #B87800;
+      --r-bg:       #FBF5E4;
+      --r-bd:       #E8C840;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* ─── HEADER ──────────────────────────────── */
+    .page-header {
+      background: var(--g);
+      padding: 56px 32px 48px;
+      text-align: center;
+    }
+    .header-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #90D0AA;
+      margin-bottom: 14px;
+    }
+    .header-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(26px, 5vw, 46px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .header-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 500;
+    }
+
+    /* ─── DAY TIMELINE ────────────────────────── */
+    .day-timeline {
+      background: var(--cream2);
+      padding: 30px 24px 26px;
+    }
+    .timeline-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+    .timeline-inner::before {
+      content: '';
+      position: absolute;
+      top: 11px;
+      left: 32px; right: 32px;
+      height: 2px;
+      background: var(--cream);
+    }
+    .tl-stop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      z-index: 1;
+      min-width: 60px;
+      text-align: center;
+    }
+    .tl-dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 3px solid var(--cream2);
+    }
+    .tl-time {
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tl-name {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ─── CONTENT WRAPPER ─────────────────────── */
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    /* ─── SECTION ─────────────────────────────── */
+    .block {
+      background: #ffffff;
+      border-radius: 14px;
+      border-left: 5px solid;
+      margin: 36px 0;
+      overflow: hidden;
+    }
+    .block-herb   { border-color: var(--g); }
+    .block-meal1  { border-color: var(--a); }
+    .block-mid    { border-color: var(--b); }
+    .block-meal2  { border-color: var(--t); }
+    .block-night  { border-color: var(--n); }
+    .block-rules  { border-color: var(--r); }
+    .block-season { border-color: #A08050; }
+
+    .block-head {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #F0EBE0;
+    }
+    .block-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .ey-g { color: var(--g); }
+    .ey-a { color: var(--a); }
+    .ey-b { color: var(--b); }
+    .ey-t { color: var(--t); }
+    .ey-n { color: var(--n); }
+    .ey-r { color: var(--r); }
+    .ey-s { color: #806040; }
+
+    .block-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .block-body {
+      padding: 22px 24px;
+    }
+
+    /* ─── FOOD GROUPS ─────────────────────────── */
+    .food-group {
+      margin-bottom: 20px;
+    }
+    .food-group:last-child { margin-bottom: 0; }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .food-list {
+      list-style: none;
+      padding: 0;
+    }
+    .food-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      padding: 4px 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .food-list li::before {
+      content: '●';
+      font-size: 7px;
+      flex-shrink: 0;
+      position: relative;
+      top: -1px;
+    }
+
+    /* Bullet colors per block */
+    .block-herb  .food-list li::before { color: var(--g-mid); }
+    .block-meal1 .food-list li::before { color: var(--a-mid); }
+    .block-mid   .food-list li::before { color: var(--b); }
+    .block-meal2 .food-list li::before { color: var(--t-mid); }
+    .block-night .food-list li::before { color: var(--n); }
+    .block-rules .food-list li::before { color: var(--r); }
+
+    .food-name {
+      font-weight: 700;
+    }
+    .food-note {
+      color: var(--muted);
+    }
+
+    /* ─── CALLOUTS ────────────────────────────── */
+    .note {
+      border-radius: 9px;
+      padding: 12px 16px;
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .note-g { background: var(--g-bg); color: #0E4025; border-left: 3px solid var(--g-bd); }
+    .note-a { background: var(--a-bg); color: #7A3A05; border-left: 3px solid var(--a-bd); }
+    .note-b { background: var(--b-bg); color: #0A3550; border-left: 3px solid var(--b-bd); }
+    .note-t { background: var(--t-bg); color: #6A2510; border-left: 3px solid var(--t-bd); }
+    .note-n { background: var(--n-bg); color: #241558; border-left: 3px solid var(--n-bd); }
+
+    /* ─── NUMBERED RULES ──────────────────────── */
+    .rules-list {
+      list-style: none;
+      counter-reset: rule;
+    }
+    .rules-list li {
+      counter-increment: rule;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #F5EDDA;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .rules-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .rules-list li::before {
+      content: counter(rule);
+      min-width: 28px; height: 28px;
+      background: var(--r-bg);
+      color: var(--r);
+      font-weight: 700;
+      font-size: 13px;
+      border: 1.5px solid var(--r-bd);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ─── SEASON GRID ─────────────────────────── */
+    .season-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 520px) {
+      .season-grid { grid-template-columns: 1fr; }
+    }
+    .season-card {
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .s-summer {
+      background: #FDF2EA;
+    }
+    .s-winter {
+      background: #EBF3FB;
+    }
+    .season-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .s-summer .season-name { color: var(--t); }
+    .s-winter .season-name { color: var(--b); }
+    .s-summer .food-list li { color: #5A2010; }
+    .s-winter .food-list li { color: #0D3A58; }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    .page-footer {
+      text-align: center;
+      padding: 32px 24px 52px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-divider {
+      width: 40px;
+      height: 3px;
+      background: var(--cream2);
+      border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+
+    /* ─── PRINT ───────────────────────────────── */
+    @media print {
+      body { background: white; font-size: 12pt; }
+      .block { break-inside: avoid; box-shadow: none; }
+      .page-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    /* ─── MOBILE ──────────────────────────────── */
+    @media (max-width: 480px) {
+      .block-head, .block-body { padding: 16px 18px; }
+      .tl-stop { min-width: 48px; }
+      .tl-time, .tl-name { font-size: 10px; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════════════ -->
+<header class="page-header">
+  <span class="header-tag">Theraiyar · Padartha Guna Chintamani · Siddha</span>
+  <h1 class="header-title">Your Daily Siddha Life Plan</h1>
+  <p class="header-sub">2 meals a day &nbsp;·&nbsp; Ancient wisdom &nbsp;·&nbsp; Lifelong health</p>
+</header>
+
+<!-- ═══ DAY TIMELINE ════════════════════════════════════ -->
+<div class="day-timeline">
+  <div class="timeline-inner">
+    <div class="tl-stop">
+      <div class="tl-dot" style="background: var(--g);"></div>
+      <span class="tl-time" style="color: var(--g);">5:30 AM</span>
+      <span class="tl-name">Wake up</span>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot" style="background: var(--a);"></div>
+      <span class="tl-time" style="color: var(--a);">8:00 AM</span>
+      <span class="tl-name">Meal 1</span>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot" style="background: var(--b);"></div>
+      <span class="tl-time" style="color: var(--b);">12:00 PM</span>
+      <span class="tl-name">Midday</span>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot" style="background: var(--t);"></div>
+      <span class="tl-time" style="color: var(--t);">5:00 PM</span>
+      <span class="tl-name">Meal 2</span>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot" style="background: var(--n);"></div>
+      <span class="tl-time" style="color: var(--n);">9:00 PM</span>
+      <span class="tl-name">Sleep</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ════════════════════════════════════ -->
+<main class="content">
+
+
+  <!-- ── 5:30 AM — HERBS ──────────────────────────────── -->
+  <section class="block block-herb">
+    <div class="block-head">
+      <p class="block-eyebrow ey-g">5:30 AM · Wake Up · Empty Stomach</p>
+      <h2 class="block-title">Take your herbs before eating anything</h2>
+    </div>
+    <div class="block-body">
+
+      <div class="food-group">
+        <p class="group-label">Step 1 — Chew and swallow these first</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Thulasi</span> — 5 fresh leaves</span></li>
+          <li><span><span class="food-name">Neem</span> — 7 tender leaves or small flowers</span></li>
+          <li><span><span class="food-name">Venthayam (Fenugreek)</span> — 1 teaspoon soaked in water overnight, then chew and swallow</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Step 2 — Drink these one by one</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Arugampul juice</span> — 30 ml fresh (do this every day especially in summer)</span></li>
+          <li><span><span class="food-name">Keezhanelli juice</span> — 30 ml (take for 21 days, then rest 7 days, then repeat)</span></li>
+          <li><span><span class="food-name">Koththamalli (Coriander) water</span> — 1 cup (boil coriander seeds in water, cool it down, drink)</span></li>
+        </ul>
+      </div>
+
+      <div class="note note-g">
+        <strong>Wait 30 minutes before eating anything.</strong> These herbs are absorbed best on an empty stomach. Theraiyar calls this the "pure time" — your body is fully open to receiving the herbs. This morning ritual is the most powerful part of the whole plan.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── 8:00 AM — MEAL 1 ─────────────────────────────── -->
+  <section class="block block-meal1">
+    <div class="block-head">
+      <p class="block-eyebrow ey-a">8:00 – 9:00 AM · Meal 1</p>
+      <h2 class="block-title">Your biggest and most important meal — eat well here</h2>
+    </div>
+    <div class="block-body">
+
+      <div class="food-group">
+        <p class="group-label">Your base — pick one</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">9-Millet Kali</span> — thick porridge</span></li>
+          <li><span><span class="food-name">9-Millet Kanji</span> — loose, watery porridge</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Mix into your porridge</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Seed mix powder</span> — 2 tablespoons (your Ellu, Pumpkin, Flax, Curry leaves, Sukku, Turmeric mix)</span></li>
+          <li><span><span class="food-name">Sesame oil</span> — 1 teaspoon</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">On the side</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Groundnut chutney</span> — made with garlic (Poondu) and asafoetida (Perungayam)</span></li>
+          <li><span><span class="food-name">Buttermilk (Moru)</span> — 1 glass</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Greens — one keerai daily, rotate all 4 across the week</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Murungai Keerai</span> <span class="food-note">— Monday &amp; Tuesday</span></span></li>
+          <li><span><span class="food-name">Ponnanganni Keerai</span> <span class="food-note">— Wednesday &amp; Thursday</span></span></li>
+          <li><span><span class="food-name">Vallarai Keerai</span> <span class="food-note">— Friday</span></span></li>
+          <li><span><span class="food-name">Karisalankanni Keerai</span> <span class="food-note">— Saturday &amp; Sunday</span></span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Vegetables — one per day, alternate</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Pavakai (Bitter Gourd)</span> — as a fry or curry</span></li>
+          <li><span><span class="food-name">Sundakkai (Turkey Berry)</span> — in sambar</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Protein — switch every day</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Mathi fish (Sardines)</span> — 4 days a week</span></li>
+          <li><span><span class="food-name">Eggs</span> — 3 days a week</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Finish with</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">2 fresh Nellikai (Amla)</span> — chew slowly after eating</span></li>
+          <li><span><span class="food-name">Buttermilk (Moru)</span> — 1 glass</span></li>
+        </ul>
+      </div>
+
+      <div class="note note-a">
+        Always cook in sesame oil. Add asafoetida (Perungayam) and garlic (Poondu) to every dish. This prevents gas and bloating from the millets — very important when eating 9 millets together.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── MIDDAY ────────────────────────────────────────── -->
+  <section class="block block-mid">
+    <div class="block-head">
+      <p class="block-eyebrow ey-b">Around 12:00 PM · Between Meals</p>
+      <h2 class="block-title">Keep your digestion active — just one drink</h2>
+    </div>
+    <div class="block-body">
+
+      <div class="food-group">
+        <p class="group-label">One warm drink — no solid food</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Thirikadugu Kashayam</span> — 1 small warm cup (boil a pinch of Thirikadugu powder in water for 5 minutes, strain and drink warm)</span></li>
+        </ul>
+      </div>
+
+      <div class="note note-b">
+        Drink plain water as much as you like between meals. But eat nothing solid until Meal 2. This gap lets your body fully digest the first meal. This is how Theraiyar says digestion works best.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── 5:00 PM — MEAL 2 ─────────────────────────────── -->
+  <section class="block block-meal2">
+    <div class="block-head">
+      <p class="block-eyebrow ey-t">5:00 – 6:00 PM · Meal 2</p>
+      <h2 class="block-title">Light meal — always finish before the sun sets</h2>
+    </div>
+    <div class="block-body">
+
+      <div class="food-group">
+        <p class="group-label">Your base — use only lighter millets at night</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Samai Kanji</span> (Little Millet porridge)</span></li>
+          <li><span><span class="food-name">Thinai Kanji</span> (Foxtail Millet porridge)</span></li>
+          <li><span><span class="food-name">Kudiraivali Kanji</span> (Barnyard Millet porridge)</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Greens — one keerai, lightly cooked</p>
+        <ul class="food-list">
+          <li><span>Any keerai from the weekly rotation, sautéed lightly in sesame oil with garlic</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Fruits — one daily, rotate these</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Papaya</span> <span class="food-note">— 3 days a week</span></span></li>
+          <li><span><span class="food-name">Guava</span> <span class="food-note">— 2 days a week</span></span></li>
+          <li><span><span class="food-name">Nellikai (Amla)</span> <span class="food-note">— on days you missed it in the morning</span></span></li>
+          <li><span><span class="food-name">Banana</span> <span class="food-note">— maximum 3 days a week only (too much banana increases mucus in the body)</span></span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Small snack</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Roasted groundnuts</span> — a small handful</span></li>
+        </ul>
+      </div>
+
+      <div class="food-group">
+        <p class="group-label">Finish with</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Buttermilk (Moru)</span> — 1 glass</span></li>
+        </ul>
+      </div>
+
+      <div class="note note-t">
+        <strong>Finish eating before sunset.</strong> After the sun sets, your digestive fire becomes much weaker. Eating late makes your body store fat and feel heavy the next morning. Theraiyar considers this one of the most important timing rules.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── 9:00 PM — NIGHT ──────────────────────────────── -->
+  <section class="block block-night">
+    <div class="block-head">
+      <p class="block-eyebrow ey-n">9:00 PM · Before Sleep</p>
+      <h2 class="block-title">Let your body heal and rebuild through the night</h2>
+    </div>
+    <div class="block-body">
+
+      <div class="food-group">
+        <p class="group-label">Take these two every single night without fail</p>
+        <ul class="food-list">
+          <li><span><span class="food-name">Triphala</span> — 1 teaspoon stirred into a glass of warm water</span></li>
+          <li><span><span class="food-name">Raw honey</span> — 1 teaspoon, eaten separately on its own (never mix into hot water)</span></li>
+        </ul>
+      </div>
+
+      <div class="note note-n">
+        These two work while you sleep. Triphala gently cleans your gut and removes toxins. Honey repairs and rebuilds your body tissues. Together Siddha calls them <em>Rasayana</em> — the medicine of long life. Never skip these two.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── GOLDEN RULES ─────────────────────────────────── -->
+  <section class="block block-rules">
+    <div class="block-head">
+      <p class="block-eyebrow ey-r">Every Single Day · Always · No Exceptions</p>
+      <h2 class="block-title">5 golden rules you must never break</h2>
+    </div>
+    <div class="block-body">
+      <ol class="rules-list">
+        <li>
+          <span><strong>Cook only in sesame oil (Nallennai).</strong> No refined oil, no sunflower oil, no coconut oil as the daily oil. Sesame oil is the king of all oils in Siddha medicine — it protects the body, balances Vata, and supports the joints.</span>
+        </li>
+        <li>
+          <span><strong>Never heat honey.</strong> Never add honey to hot tea or hot food. Heated honey turns toxic inside the body according to Siddha. Always take honey raw or in water that is only warm — never boiling hot.</span>
+        </li>
+        <li>
+          <span><strong>Do not drink water during your meal.</strong> Drink water before or after eating — not during. Drinking water while eating puts out your digestive fire and makes the food very difficult to digest properly.</span>
+        </li>
+        <li>
+          <span><strong>Add asafoetida (Perungayam) to every dish</strong> — especially lentils, dals, and all millet dishes. This one ingredient prevents gas, bloating, and heaviness that can come from eating 9 millets together every day.</span>
+        </li>
+        <li>
+          <span><strong>Cycle Keezhanelli — never take it every day forever.</strong> The correct way is 21 days on, then 7 days complete rest, then repeat. Siddha herbs are designed to work in cycles. Continuous use without rest reduces their power.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ── SEASONAL CHANGES ─────────────────────────────── -->
+  <section class="block block-season">
+    <div class="block-head">
+      <p class="block-eyebrow ey-s">Adjust with the Seasons · Ritu Charya</p>
+      <h2 class="block-title">Change a little depending on the time of year</h2>
+    </div>
+    <div class="block-body">
+      <div class="season-grid">
+
+        <div class="season-card s-summer">
+          <p class="season-name">☀ Summer (April – July)</p>
+          <ul class="food-list">
+            <li><span>Reduce Kambu and Kollu — they make too much body heat</span></li>
+            <li><span>Eat more Thinai, Samai, Kudiraivali instead</span></li>
+            <li><span>Drink Arugampul juice every single morning</span></li>
+            <li><span>Eat more Ponnanganni Keerai — it cools the body down</span></li>
+            <li><span>Reduce Thirikadugu to 3 days a week</span></li>
+          </ul>
+        </div>
+
+        <div class="season-card s-winter">
+          <p class="season-name">❄ Winter (November – January)</p>
+          <ul class="food-list">
+            <li><span>Eat Kambu, Ragi, Cholam freely — they warm the body</span></li>
+            <li><span>Add more garlic and dry ginger to all cooking</span></li>
+            <li><span>Take Thirikadugu kashayam every single day</span></li>
+            <li><span>Skip Arugampul juice — not needed in cold weather</span></li>
+            <li><span>Eat Banana freely — no problem in cold months</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer class="page-footer">
+  <div class="footer-divider"></div>
+  <p>Based on Theraiyar's <em>Padartha Guna Chintamani</em> &nbsp;·&nbsp; Siddha Traditional Medicine</p>
+  <p style="margin-top: 6px; opacity: 0.65;">Follow this every day for life. Adjust gently with the seasons. Trust your body.</p>
+</footer>
+
+</body>
+</html>
